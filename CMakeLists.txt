@@ -63,6 +63,10 @@ if(WIN32)
   add_executable(voxel-grapher WIN32 ${glad} ${source} ${imgui} voxel-grapher.rc)
 elseif(UNIX AND NOT APPLE)
   add_executable(voxel-grapher ${glad} ${source} ${imgui})
+  target_link_options(voxel-grapher
+    "-static-libgcc"
+    "-static-libstdc++"
+  )
 endif()
 
 target_link_libraries(voxel-grapher PRIVATE
