@@ -9,3 +9,5 @@ enum class LogType {
 };
 
 void makeLog(LogType type, std::string_view msg);
+
+void writeLog() noexcept;

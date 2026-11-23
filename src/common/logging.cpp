@@ -6,9 +6,9 @@
 #include <sstream>
 #include <stdexcept>
 
-void makeLog(LogType type, std::string_view msg) {
-  static std::stringstream logStream;
+static std::stringstream logStream;
 
+void makeLog(LogType type, std::string_view msg) {
   switch (type) {
     case LogType::INFO:
       logStream << "[INFO]: ";
@@ -23,12 +23,13 @@ void makeLog(LogType type, std::string_view msg) {
 
   logStream << msg << '\n';
 
-  if (type == LogType::ERROR) {
-    static std::ofstream logFile(
-        std::format("./data/logs/{}.log", std::time(nullptr)));
+  if (type == LogType::ERROR)
+    throw std::runtime_error(std::string(msg));
+}
 
-    logFile << logStream.rdbuf();
-
-    throw std::runtime_error(logStream.str());
-  }
+void writeLog() noexcept {
+  static std::ofstream logFile(
+      std::format("./data/logs/{}.log", std::time(nullptr)));
+    
+  logFile << logStream.rdbuf();
 }

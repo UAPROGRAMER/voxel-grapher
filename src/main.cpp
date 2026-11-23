@@ -187,8 +187,10 @@ int main() {
     glfwDestroyWindow(window);
     glfwTerminate();
   } catch (const std::exception& e) {
+    writeLog();
     return 1;
   } catch (...) {
+    writeLog();
     return 1;
   }
 

@@ -7,15 +7,12 @@
 
 - FIX bug where when hiding and showing the window, program goes black
 
-- add teleport tool
-
 - lower framerate when not focused
 - add settings
 - save user parameters
 
 - maybe remake parameters to be render settings
 
-- make program error gui a popup
 
 - replace throws with results where needed
 
@@ -23,6 +20,8 @@
 
 ## FINISHED
 
+- make program error gui a popup
+- add teleport tool
 - remove variable name limitation
 - add variable == overload
 - possibly migrate to toml (or just add toml suport)

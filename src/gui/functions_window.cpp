@@ -18,11 +18,6 @@ void GUI::functionsWindow(const GUIBusIn& busIn, GUIBusOut& busOut) {
                               ImVec2(ImGui::GetTextLineHeight() * 32,
                                      ImGui::GetTextLineHeight() * 14));
 
-    if (busIn.error) {
-      errorText = busIn.errorText;
-      ImGui::TextColored(ImVec4(1, 0, 0, 1), "%s", errorText.c_str());
-    }
-
     if (ImGui::Button("Reset")) busOut.resetProgram = true;
 
     ImGui::SameLine();

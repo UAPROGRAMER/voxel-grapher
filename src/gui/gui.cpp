@@ -51,6 +51,8 @@ GUIBusOut GUI::process(const GUIBusIn& busIn) {
 
   if (busIn.openLoad) isLoadPopup = true;
 
+  if (busIn.error) isErrorPopup = true;
+
   // Main windows and other
   menuBar(busIn, busOut);
 
@@ -148,6 +150,18 @@ GUIBusOut GUI::process(const GUIBusIn& busIn) {
   }
 
   teleportPopup(busIn, busOut);
+
+  if (isErrorPopup) {
+    isErrorPopup = false;
+
+    errorText = busIn.errorText;
+
+    ImGui::OpenPopup("Function Error");
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
+                            ImGuiCond_Appearing, ImVec2(0.5, 0.5));
+  }
+
+  errorPopup(busIn, busOut);
 
   return busOut;
 }

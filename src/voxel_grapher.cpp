@@ -244,6 +244,7 @@ void VoxelGrapher::process(float time, float delta) {
   busIn.theme = theme;
 
   if (lastError) {
+    lastError = false;
     busIn.error = true;
     busIn.errorText = lastErrorText;
   }
@@ -308,7 +309,7 @@ void VoxelGrapher::process(float time, float delta) {
       lastError = false;
     } catch (const std::exception& e) {
       lastError = true;
-      lastErrorText = std::format("Error: {}", e.what());
+      lastErrorText = std::format("[ERROR]: {}", e.what());
     }
   }
 

@@ -95,7 +95,6 @@ class GUI {
   bool isInfoWindow = false;
 
   bool isFunctionsWindow = false;
-  std::string errorText;
   std::vector<char> blockFuncText;
   std::vector<char> displayFuncText;
 
@@ -121,6 +120,9 @@ class GUI {
   bool isTeleportPopup = false;
   float teleportPos[3] = {0};
 
+  bool isErrorPopup = false;
+  std::string errorText = "";
+
   float renderScale = 1;
 
   void menuBar(const GUIBusIn& busIn, GUIBusOut& busOut);
@@ -144,6 +146,8 @@ class GUI {
   void changeVariablePopup(const GUIBusIn& busIn, GUIBusOut& busOut);
 
   void teleportPopup(const GUIBusIn& busIn, GUIBusOut& busOut);
+
+  void errorPopup(const GUIBusIn& busIn, GUIBusOut& busOut);
 
  public:
   GUI(std::string_view blockFunc, std::string_view displayFunc);
