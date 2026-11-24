@@ -5,8 +5,8 @@
 #include <string>
 #include <string_view>
 
-#include "../common/theme.hpp"
 #include "../common/utils.hpp"
+#include "../common/logging.hpp"
 #include "../graphics/glm.hpp"
 #include "../graphics/image.hpp"
 #include "../graphics/imgui.hpp"
@@ -23,6 +23,14 @@ GUI::GUI(std::string_view blockFunc, std::string_view displayFunc) {
   variableNameText.resize(65);
 
   resetFuncs(blockFunc, displayFunc);
+
+  for (const auto& file : std::filesystem::directory_iterator("./data/themes"))
+    if (std::filesystem::is_regular_file(file))
+      themes.push_back(file.path().stem().string());
+
+  std::sort(themes.begin(), themes.end());
+
+  makeLog(LogType::INFO, "Staring GUI.");
 }
 
 GUIBusOut GUI::process(const GUIBusIn& busIn) {
@@ -75,33 +83,33 @@ GUIBusOut GUI::process(const GUIBusIn& busIn) {
     savefiles.clear();
     savefilesC.clear();
     savefileIndex = (size_t)-1;
-    
+
     for (const auto& file : std::filesystem::directory_iterator("./data/saves"))
-    if (!std::filesystem::is_regular_file(file))
-    savefiles.push_back(file.path().stem().string());
-  
+      if (!std::filesystem::is_regular_file(file))
+        savefiles.push_back(file.path().stem().string());
+
     std::sort(savefiles.begin(), savefiles.end());
 
     savefilesC.reserve(savefiles.size());
-    
+
     for (const auto& file : savefiles) savefilesC.push_back(file.c_str());
-    
+
     ImGui::OpenPopup("Load");
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
-    ImGuiCond_Appearing, ImVec2(0.5, 0.5));
+                            ImGuiCond_Appearing, ImVec2(0.5, 0.5));
   }
-  
+
   loadPopup(busIn, busOut);
-  
+
   if (isSavePopup) {
     isSavePopup = false;
 
     savefileNameText.clear();
     savefileNameText.resize(65);
-    
+
     ImGui::OpenPopup("Save");
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
-    ImGuiCond_Appearing, ImVec2(0.5, 0.5));
+                            ImGuiCond_Appearing, ImVec2(0.5, 0.5));
   }
 
   savePopup(busIn, busOut);
@@ -134,7 +142,7 @@ GUIBusOut GUI::process(const GUIBusIn& busIn) {
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
                             ImGuiCond_Appearing, ImVec2(0.5, 0.5));
   }
-  
+
   changeVariablePopup(busIn, busOut);
 
   if (isTeleportPopup) {

@@ -2,7 +2,6 @@
 
 #include <string>
 
-#include "common/theme.hpp"
 #include "common/variable.hpp"
 #include "graphics/camera.hpp"
 #include "graphics/opengl.hpp"
@@ -36,14 +35,14 @@ class VoxelGrapher {
 
   float lastScreenshotTime = 0;
   bool screenshot = false;
-  float maxRayLength = 40;
+  float maxRayLength = 80;
   float renderScale = 1;
   bool interpolation = false;
 
   bool lastError = false;
   std::string lastErrorText = "";
 
-  Theme theme;
+  std::string theme = "Classic";
 
   void process(float time, float delta);
 
@@ -51,6 +50,8 @@ class VoxelGrapher {
 
  public:
   VoxelGrapher(GLFWwindow* window, int width, int height);
+
+  ~VoxelGrapher();
 
   VoxelGrapher(const VoxelGrapher&) = delete;
   VoxelGrapher& operator=(const VoxelGrapher&) = delete;

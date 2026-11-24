@@ -2,9 +2,9 @@
 
 #include <cstddef>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "../common/theme.hpp"
 #include "../common/variable.hpp"
 #include "../graphics/glm.hpp"
 #include "../graphics/image.hpp"
@@ -37,7 +37,7 @@ struct GUIBusIn {
   bool openSave = false;
   bool openLoad = false;
 
-  Theme theme;
+  std::string_view theme;
 
   GUIBusIn(const std::vector<Variable>& variables);
 };
@@ -80,7 +80,7 @@ struct GUIBusOut {
   std::string savefile = "";
 
   bool themeChanged = false;
-  Theme theme;
+  std::string theme;
 
   bool teleport = false;
   glm::vec3 teleportPos = glm::vec3(0);
@@ -88,6 +88,8 @@ struct GUIBusOut {
 
 class GUI {
  private:
+  std::vector<std::string> themes;
+
   bool isHelpWindow = false;
 
   bool isParamWindow = false;

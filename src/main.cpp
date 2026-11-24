@@ -154,17 +154,6 @@ int main() {
 
     ImGui::GetIO().IniFilename = "./data/imgui.ini";
 
-    if (std::filesystem::exists("./data/theme-light"))
-      ImGui::StyleColorsLight();
-    else if (std::filesystem::exists("./data/theme-dark"))
-      ImGui::StyleColorsDark();
-    else if (std::filesystem::exists("./data/theme-classic"))
-      ImGui::StyleColorsClassic();
-    else {
-      ImGui::StyleColorsClassic();
-      std::ignore = std::ofstream("./data/theme-classic");
-    }
-
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 330 core");
 

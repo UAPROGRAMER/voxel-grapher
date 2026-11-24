@@ -2,24 +2,18 @@
 
 - add suport for macos
 
-- add ability to add custom themes
-- change theme system
-
 - FIX bug where when hiding and showing the window, program goes black
 
 - lower framerate when not focused
 - add settings
 - save user parameters
 
-- maybe remake parameters to be render settings
-
-
-- replace throws with results where needed
-
 - add release page to the site
 
 ## FINISHED
 
+- add ability to add custom themes
+- change theme system
 - make program error gui a popup
 - add teleport tool
 - remove variable name limitation

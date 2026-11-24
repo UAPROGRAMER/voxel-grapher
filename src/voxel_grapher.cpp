@@ -5,9 +5,11 @@
 #include <format>
 #include <fstream>
 #include <stdexcept>
+#include <string_view>
 #include <toml++/impl/array.hpp>
 #include <toml++/impl/forward_declarations.hpp>
 #include <toml++/impl/node_view.hpp>
+#include <toml++/impl/parser.hpp>
 #include <toml++/impl/table.hpp>
 #include <toml++/toml.hpp>
 #include <tuple>
@@ -15,13 +17,13 @@
 
 #include "common/logging.hpp"
 #include "common/preprocessor.hpp"
-#include "common/theme.hpp"
 #include "common/utils.hpp"
 #include "common/variable.hpp"
 #include "graphics/image.hpp"
 #include "graphics/imgui.hpp"
 #include "graphics/opengl.hpp"
 #include "gui/gui.hpp"
+#include "imgui.h"
 
 constexpr std::size_t MAX_VARIABLES = 256;
 
@@ -68,12 +70,21 @@ VoxelGrapher::VoxelGrapher(GLFWwindow* window, int width, int height)
   glfwGetWindowSize(window, &width, &height);
   glfwGetWindowPos(window, &posX, &posY);
 
-  if (std::filesystem::exists("./data/theme-light"))
-    theme = Theme::LIGHT;
-  else if (std::filesystem::exists("./data/theme-dark"))
-    theme = Theme::DARK;
-  else if (std::filesystem::exists("./data/theme-classic"))
-    theme = Theme::CLASSIC;
+  if (std::filesystem::exists("./data/settings.toml")) {
+    toml::table settings = toml::parse_file("./data/settings.toml");
+
+    theme = settings["theme"].as_string()->value_or("Classic");
+  }
+
+  loadTheme(theme);
+}
+
+VoxelGrapher::~VoxelGrapher() {
+  toml::table settings{{"theme", theme}};
+
+  std::ofstream settingsFile("./data/settings.toml");
+
+  settingsFile << settings;
 }
 
 void VoxelGrapher::run() {
@@ -190,39 +201,6 @@ void VoxelGrapher::process(float time, float delta) {
         if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS) busIn.openLoad = true;
 
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) busIn.openSave = true;
-
-        if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS) {
-          std::filesystem::remove("./data/theme-light");
-          std::filesystem::remove("./data/theme-dark");
-
-          std::ignore = std::ofstream("./data/theme-classic");
-
-          glfwSetWindowShouldClose(window, true);
-
-          theme = Theme::CLASSIC;
-        }
-
-        if (glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS) {
-          std::filesystem::remove("./data/theme-classic");
-          std::filesystem::remove("./data/theme-dark");
-
-          std::ignore = std::ofstream("./data/theme-light");
-
-          glfwSetWindowShouldClose(window, true);
-
-          theme = Theme::LIGHT;
-        }
-
-        if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS) {
-          std::filesystem::remove("./data/theme-classic");
-          std::filesystem::remove("./data/theme-light");
-
-          std::ignore = std::ofstream("./data/theme-dark");
-
-          glfwSetWindowShouldClose(window, true);
-
-          theme = Theme::DARK;
-        }
       }
     }
   }
@@ -433,35 +411,9 @@ void VoxelGrapher::process(float time, float delta) {
     variables.erase(variables.begin() + busOut.variableIndex);
 
   if (busOut.themeChanged) {
-    if (busOut.theme == Theme::CLASSIC) {
-      std::filesystem::remove("./data/theme-light");
-      std::filesystem::remove("./data/theme-dark");
+    theme = busOut.theme;
 
-      std::ignore = std::ofstream("./data/theme-classic");
-
-      glfwSetWindowShouldClose(window, true);
-
-      theme = Theme::CLASSIC;
-    } else if (busOut.theme == Theme::LIGHT) {
-      std::filesystem::remove("./data/theme-classic");
-      std::filesystem::remove("./data/theme-dark");
-
-      std::ignore = std::ofstream("./data/theme-light");
-
-      glfwSetWindowShouldClose(window, true);
-
-      theme = Theme::LIGHT;
-    } else if (busOut.theme == Theme::DARK) {
-      std::filesystem::remove("./data/theme-classic");
-      std::filesystem::remove("./data/theme-light");
-
-      std::ignore = std::ofstream("./data/theme-dark");
-
-      glfwSetWindowShouldClose(window, true);
-
-      theme = Theme::DARK;
-    } else
-      makeLog(LogType::ERROR, "Failed to find theme.");
+    loadTheme(theme);
   }
 
   if (busOut.teleport) camera.setPos(busOut.teleportPos);

@@ -1,5 +1,7 @@
+#include "../common/logging.hpp"
 #include "../graphics/imgui.hpp"
 #include "gui.hpp"
+
 
 void GUI::menuBar(const GUIBusIn& busIn, GUIBusOut& busOut) {
   ImGui::BeginMainMenuBar();
@@ -53,22 +55,13 @@ void GUI::menuBar(const GUIBusIn& busIn, GUIBusOut& busOut) {
   }
 
   if (ImGui::BeginMenu("Theme")) {
-    if (ImGui::MenuItem("Classic", "Alt+1", busIn.theme == Theme::CLASSIC)) {
-      if (busIn.theme != Theme::CLASSIC) {
+    for (size_t i = 0; i < themes.size(); i++)
+      if (ImGui::MenuItem(themes.at(i).c_str(), nullptr,
+                          themes.at(i) == busIn.theme)) {
         busOut.themeChanged = true;
-        busOut.theme = Theme::CLASSIC;
+        busOut.theme = themes.at(i);
       }
-    } else if (ImGui::MenuItem("Light", "Alt+2", busIn.theme == Theme::LIGHT)) {
-      if (busIn.theme != Theme::LIGHT) {
-        busOut.themeChanged = true;
-        busOut.theme = Theme::LIGHT;
-      }
-    } else if (ImGui::MenuItem("Dark", "Alt+3", busIn.theme == Theme::DARK)) {
-      if (busIn.theme != Theme::DARK) {
-        busOut.themeChanged = true;
-        busOut.theme = Theme::DARK;
-      }
-    }
+
     ImGui::EndMenu();
   }
 
