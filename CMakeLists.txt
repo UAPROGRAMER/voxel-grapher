@@ -11,6 +11,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY
 )
 
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build shared libraries" FORCE)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # GLAD
 
@@ -24,6 +25,7 @@ set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+set(USE_MSVC_RUNTIME_LIBRARY_DLL OFF CACHE BOOL "" FORCE)
 
 add_subdirectory(extern/glfw)
 
@@ -58,16 +60,13 @@ file(GLOB source CONFIGURE_DEPENDS
 find_package(OpenGL REQUIRED)
 
 if(WIN32)
-  add_executable(voxel-grapher WIN32 ${glad} ${source} ${imgui} voxel-grapher.rc
-    src/gui/teleport_popup.cpp
-    src/gui/error_popup.cpp
-    src/graphics/imgui.cpp)
-  target_link_options(voxel-grapher PRIVATE "-static")
+  add_executable(voxel-grapher WIN32 ${glad} ${source} ${imgui} voxel-grapher.rc)
+  # This one is for MSVC so be carefull!
 elseif(UNIX AND NOT APPLE)
   add_executable(voxel-grapher ${glad} ${source} ${imgui})
   target_link_libraries(voxel-grapher dl pthread)
   target_link_options(
-    voxel-grapher PRIVATE "-static-libgcc" "-static-libstdc++"
+    voxel-grapher PRIVATE "-static"
   )
 endif()
 
