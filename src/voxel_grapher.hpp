@@ -44,23 +44,27 @@ class VoxelGrapher {
 
   std::string theme = "Classic";
 
+  double lastActiveDelta = 1;
+
   void process(float time, float delta);
-
-  void draw(float time, float delta) const;
-
- public:
+  
+  void draw(float time) const;
+  
+  public:
   VoxelGrapher(GLFWwindow* window, int width, int height);
 
   ~VoxelGrapher();
-
+  
   VoxelGrapher(const VoxelGrapher&) = delete;
   VoxelGrapher& operator=(const VoxelGrapher&) = delete;
-
+  
   void run();
-
+  
   void windowResize(int width, int height);
 
   void mouse(double xpos, double ypos);
 
   void scroll(double xoffset, double yoffset);
+
+  void iconify(int iconified);
 };

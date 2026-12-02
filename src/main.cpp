@@ -31,6 +31,10 @@ void scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
   if (voxelGrapher.has_value()) voxelGrapher.value().scroll(xoffset, yoffset);
 }
 
+void windowIconifyCallback(GLFWwindow* window, int iconified) {
+  if (voxelGrapher.has_value()) voxelGrapher.value().iconify(iconified);
+}
+
 int main() {
   try {
     // Check folders and files
@@ -109,6 +113,7 @@ int main() {
     glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
     glfwSetCursorPosCallback(window, mouseCallback);
     glfwSetScrollCallback(window, scrollCallback);
+    glfwSetWindowIconifyCallback(window, windowIconifyCallback);
 
     // Window icon
     GLFWimage windowIcon[3];

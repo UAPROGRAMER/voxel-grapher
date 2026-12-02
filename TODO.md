@@ -1,17 +1,10 @@
 ## TODO
 
-- add suport for macos
-
-- FIX bug where when hiding and showing the window, program goes black
-
-- lower framerate when not focused
-- add settings
-- save user parameters
-
 - add release page to the site
 
 ## FINISHED
 
+- lower framerate when not focused
 - add ability to add custom themes
 - change theme system
 - make program error gui a popup

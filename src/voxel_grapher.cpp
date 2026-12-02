@@ -15,6 +15,7 @@
 #include <tuple>
 #include <vector>
 
+#include "GLFW/glfw3.h"
 #include "common/logging.hpp"
 #include "common/preprocessor.hpp"
 #include "common/utils.hpp"
@@ -100,7 +101,7 @@ void VoxelGrapher::run() {
 
     process(time, delta);
 
-    draw(time, delta);
+    draw(time);
 
     glfwSwapBuffers(window);
   }
@@ -417,9 +418,14 @@ void VoxelGrapher::process(float time, float delta) {
   }
 
   if (busOut.teleport) camera.setPos(busOut.teleportPos);
+
+  if (glfwGetWindowAttrib(window, GLFW_FOCUSED))
+    lastActiveDelta = delta;
+  else
+    glfwWaitEventsTimeout(lastActiveDelta * 2.8);
 }
 
-void VoxelGrapher::draw(float time, float delta) const {
+void VoxelGrapher::draw(float time) const {
   glClearColor(1, 1, 1, 1);
   glClear(GL_COLOR_BUFFER_BIT);
 
@@ -473,4 +479,13 @@ void VoxelGrapher::scroll(double xoffset, double yoffset) {
   if (cameraMode)
     camera.setFov(
         std::max(std::min(camera.getFov() - (float)yoffset * 2, 120.f), 5.f));
+}
+
+void VoxelGrapher::iconify(int iconified) {
+  if (iconified)
+    glfwWaitEvents();
+  else {
+    windowResize(width + 1, height);
+    windowResize(width - 1, height);
+  }
 }
