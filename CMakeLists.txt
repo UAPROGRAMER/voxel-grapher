@@ -65,9 +65,7 @@ if(WIN32)
 elseif(UNIX AND NOT APPLE)
   add_executable(voxel-grapher ${glad} ${source} ${imgui})
   target_link_libraries(voxel-grapher dl pthread)
-  target_link_options(
-    voxel-grapher PRIVATE "-static"
-  )
+  target_link_options(voxel-grapher PRIVATE "-static")
 endif()
 
 target_link_libraries(voxel-grapher PRIVATE

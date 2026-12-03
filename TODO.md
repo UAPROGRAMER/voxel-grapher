@@ -1,9 +1,8 @@
 ## TODO
 
-- add release page to the site
-
 ## FINISHED
 
+- add release page to the site
 - lower framerate when not focused
 - add ability to add custom themes
 - change theme system
