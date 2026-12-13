@@ -93,8 +93,6 @@ void VoxelGrapher::run() {
   float time = glfwGetTime();
 
   while (!glfwWindowShouldClose(window)) {
-    if (cameraMode) glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-
     glfwPollEvents();
 
     lastTime = time;
@@ -471,8 +469,6 @@ void VoxelGrapher::windowResize(int _width, int _height) {
 }
 
 void VoxelGrapher::mouse(double xpos, double ypos) {
-  if (ImGui::GetIO().WantCaptureMouse) return;
-
   camera.mouse(xpos, ypos,
                glfwGetWindowAttrib(window, GLFW_FOCUSED) && cameraMode);
 }
