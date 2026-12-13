@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 3.20...4.0)
 project(voxel-grapher-project LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -61,7 +61,6 @@ find_package(OpenGL REQUIRED)
 
 if(WIN32)
   add_executable(voxel-grapher WIN32 ${glad} ${source} ${imgui} voxel-grapher.rc)
-  # This one is for MSVC so be carefull!
 elseif(UNIX AND NOT APPLE)
   add_executable(voxel-grapher ${glad} ${source} ${imgui})
   target_link_libraries(voxel-grapher dl pthread)
