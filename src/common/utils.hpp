@@ -3,6 +3,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <cinttypes>
 
 std::string readFileToString(std::string_view path);
 
