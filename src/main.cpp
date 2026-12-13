@@ -71,6 +71,9 @@ int main() {
     // Glfw init
     makeLog(LogType::INFO, "Intitializing GLFW.");
 
+#ifdef __linux__
+    glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_WAYLAND);
+#endif
     glfwInit();
 
     // Glfw setup

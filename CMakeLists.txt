@@ -62,6 +62,7 @@ find_package(OpenGL REQUIRED)
 if(WIN32)
   add_executable(voxel-grapher WIN32 ${glad} ${source} ${imgui} voxel-grapher.rc)
 elseif(UNIX AND NOT APPLE)
+  set(GLFW_BUILD_WAYLAND ON)
   add_executable(voxel-grapher ${glad} ${source} ${imgui})
   target_link_options(voxel-grapher PRIVATE
     "-static-libgcc"
