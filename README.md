@@ -87,9 +87,9 @@ Tools:
 - Load
 
 Themes:
-- Classic
-- Light
-- Dark
+Themes are located in data/themes folder and are toml files.
+You can add custom themes but tthey must follow the format of
+ImThemes project.
 
 ### Controls
 
@@ -229,7 +229,7 @@ Creator:
 - [Stanislav Yatskiv | UAPROGRAMER](https://github.com/UAPROGRAMER)
 
 Icons:
-- [Ronam Soroka](https://www.instagram.com/roman.soroka07?psln=MTZsc2F2aHE1NG16bQ==)
+- [Ronam Soroka](https://www.instagram.com/roman.soroka07)
 
 ### Used libraries and other
 
@@ -238,8 +238,10 @@ Icons:
 - [GLFW](https://github.com/glfw/glfw)
 - [GLM](https://github.com/g-truc/glm)
 - [ImGui](https://github.com/ocornut/imgui)
-- [mINI](https://github.com/metayeti/mINI)
 - [stb](https://github.com/nothings/stb)
+- [tomlplusplus](https://github.com/marzer/tomlplusplus)
+- [ImThemes](https://github.com/Patitotective/ImThemes)
+- [minimalistcss](https://minimalistcss.github.io)
 
 ## Contact info
 
