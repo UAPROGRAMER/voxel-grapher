@@ -55,7 +55,11 @@ ImVec4 parseColor(const toml::table& table, std::string_view name,
   int b;
   float a;
 
+#ifdef _MSC_VER
   sscanf_s(colorStr->c_str(), "rgba(%i,%i,%i,%f)", &r, &g, &b, &a);
+#else
+  sscanf(colorStr->c_str(), "rgba(%i,%i,%i,%f)", &r, &g, &b, &a);
+#endif
 
   return ImVec4(r / 255.0, g / 255.0, b / 255.0, a);
 }
