@@ -45,8 +45,10 @@ void GUI::helpWindow(const GUIBusIn& busIn, GUIBusOut& busOut) {
 
     if (ImGui::TreeNode("Theme")) {
       ImGui::TextUnformatted("");
-      ImGui::TextUnformatted("Existing themes: Classic, Light, Dark.");
-      ImGui::TextUnformatted("After changing theme the app will close.");
+      ImGui::TextUnformatted("Chose from a variety of themes.");
+      ImGui::TextUnformatted("You can add custom themes by adding them to data/themes.");
+      ImGui::TextUnformatted("Themes are saved as a toml file.");
+      ImGui::TextUnformatted("You can find more compatible themes on ImThemes.");
       ImGui::TextUnformatted("");
 
       ImGui::TreePop();
