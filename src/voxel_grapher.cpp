@@ -110,6 +110,8 @@ void VoxelGrapher::run() {
 void VoxelGrapher::process(float time, float delta) {
   GUIBusIn busIn(variables);
 
+  if (cameraMode) glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
   if (!ImGui::GetIO().WantCaptureKeyboard) {
     if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS) {
       if (!cameraMode) {
