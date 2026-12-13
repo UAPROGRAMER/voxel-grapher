@@ -9,10 +9,6 @@
 #include "graphics/image.hpp"
 #include "voxel_grapher.hpp"
 
-#ifdef __APPLE__
-#error "Mac OS is not suported."
-#endif
-
 constexpr int defaultWidth = 800;
 constexpr int defaultHeight = 800;
 
@@ -102,7 +98,7 @@ int main() {
     GLFWwindow* window = glfwCreateWindow(defaultWidth, defaultHeight,
                                           "Voxel Grapher", nullptr, nullptr);
 
-    if (!window) return 1;
+    if (!window) makeLog(LogType::ERROR, "Failed to create a window.");
 
     // GLFW Settings
     glfwMakeContextCurrent(window);
