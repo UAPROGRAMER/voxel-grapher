@@ -93,6 +93,8 @@ void VoxelGrapher::run() {
   float time = glfwGetTime();
 
   while (!glfwWindowShouldClose(window)) {
+    if (cameraMode) glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
     glfwPollEvents();
 
     lastTime = time;
@@ -109,8 +111,6 @@ void VoxelGrapher::run() {
 
 void VoxelGrapher::process(float time, float delta) {
   GUIBusIn busIn(variables);
-
-  if (cameraMode) glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
   if (!ImGui::GetIO().WantCaptureKeyboard) {
     if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS) {
