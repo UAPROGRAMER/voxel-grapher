@@ -100,6 +100,11 @@ A - move left \
 E - move up \
 Q - move down
 
+Up Arrow - move camera up \
+Down Arrow - move camera down \
+Left Arrow - move camera left \
+Right Arrow - move camera right
+
 Shift - 5 times slower \
 Control - 5 times faster
 

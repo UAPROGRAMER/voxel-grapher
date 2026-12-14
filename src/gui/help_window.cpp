@@ -10,6 +10,7 @@ void GUI::helpWindow(const GUIBusIn& busIn, GUIBusOut& busOut) {
       ImGui::TextUnformatted("E/Q      ->  move up/down");
       ImGui::TextUnformatted("W/S      ->  move forwards/backwards");
       ImGui::TextUnformatted("D/A      ->  move right/left");
+      ImGui::TextUnformatted("Arrows   ->  move camera");
       ImGui::TextUnformatted("Shift    ->  move 5 times slower");
       ImGui::TextUnformatted("Control  ->  move 5 times faster");
       ImGui::TextUnformatted("");

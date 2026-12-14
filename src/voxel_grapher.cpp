@@ -110,8 +110,9 @@ void VoxelGrapher::run() {
 void VoxelGrapher::process(float time, float delta) {
   GUIBusIn busIn(variables);
 
-  if (!ImGui::GetIO().WantCaptureKeyboard) {
-    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS) {
+  if (!ImGui::GetIO().WantCaptureMouse) {
+    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS &&
+        glfwGetWindowAttrib(window, GLFW_FOCUSED)) {
       if (!cameraMode) {
         cameraMode = true;
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -122,7 +123,9 @@ void VoxelGrapher::process(float time, float delta) {
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
       }
     }
+  }
 
+  if (!ImGui::GetIO().WantCaptureKeyboard) {
     if (glfwGetKey(window, GLFW_KEY_F2) == GLFW_PRESS) screenshot = true;
 
     if (glfwGetKey(window, GLFW_KEY_F5) == GLFW_PRESS)
@@ -134,7 +137,7 @@ void VoxelGrapher::process(float time, float delta) {
         glfwSetWindowMonitor(window, nullptr, posX, posY, windowed_width,
                              windowed_height, GLFW_DONT_CARE);
 
-        windowResize(height, width);
+        windowResize(width, height);
 
         fullscreen = false;
       } else {
@@ -175,6 +178,18 @@ void VoxelGrapher::process(float time, float delta) {
 
       if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
         camera.moveUp(delta * -cameraSpeed);
+
+      if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        camera.movePitch(delta * 500);
+
+      if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        camera.movePitch(delta * -500);
+
+      if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        camera.moveYaw(delta * 500);
+
+      if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        camera.moveYaw(delta * -500);
 
       if (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS)
         cameraSpeed = 250;

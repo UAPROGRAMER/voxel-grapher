@@ -55,16 +55,20 @@ void Camera::mouse(double xpos, double ypos, bool focus) {
   yaw += xoffset;
   pitch = std::max(std::min(pitch + yoffset, 89.9f), -89.9f);
 
-  glm::vec3 direction;
+  updateFront();
+}
 
-  direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-  direction.y = sin(glm::radians(pitch));
-  direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
-
-  front = glm::normalize(direction);
+void Camera::moveYaw(float val) {
+  yaw += val * sensitivity;
+  updateFront();
 }
 
 float Camera::getYaw() const { return yaw; }
+
+void Camera::movePitch(float val) {
+  pitch = std::max(std::min(pitch + val * sensitivity, 89.9f), -89.9f);
+  updateFront();
+}
 
 float Camera::getPitch() const { return pitch; }
 
@@ -77,4 +81,14 @@ glm::vec3 Camera::getRight() const {
 glm::vec3 Camera::getUp() const {
   return glm::normalize(
       glm::cross(glm::cross(front, glm::vec3(0, 1, 0)), front));
+}
+
+void Camera::updateFront() {
+  glm::vec3 direction;
+
+  direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+  direction.y = sin(glm::radians(pitch));
+  direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+
+  front = glm::normalize(direction);
 }

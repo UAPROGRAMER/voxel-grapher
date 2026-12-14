@@ -19,6 +19,8 @@ class Camera {
 
   bool oldFocus;
 
+  void updateFront();
+
  public:
   Camera(int width, int height);
 
@@ -45,7 +47,11 @@ class Camera {
 
   void mouse(double xpos, double ypos, bool focus);
 
+  void moveYaw(float val);
+
   float getYaw() const;
+
+  void movePitch(float val);
 
   float getPitch() const;
 

@@ -90,13 +90,6 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 #endif
 
-#ifdef __linux__
-    if (std::filesystem::exists("./data/x11")) {
-      makeLog(LogType::INFO, "Platform: X11.");
-      glfwWindowHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
-    }
-#endif
-
     // Creating window
     GLFWwindow* window = glfwCreateWindow(defaultWidth, defaultHeight,
                                           "Voxel Grapher", nullptr, nullptr);
