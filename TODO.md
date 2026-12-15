@@ -2,6 +2,7 @@
 
 ## FINISHED
 
+- add new release to the site
 - add release page to the site
 - lower framerate when not focused
 - add ability to add custom themes
