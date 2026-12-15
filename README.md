@@ -14,6 +14,11 @@ Cross platform program for visualizing 3D graphs, both using math and programing
 
 ## About the project
 
+### Versions
+
+Versions follow this semantic: \
+\<Breaking\>.\<Adding\>.\<Fixing\>
+
 ### Capabilities
 
 - Compile and render custom graphs on the GPU during runtime
